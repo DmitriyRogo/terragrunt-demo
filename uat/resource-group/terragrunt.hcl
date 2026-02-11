@@ -7,6 +7,10 @@ terraform {
 }
 
 inputs = {
-  name     = "demo-uat-rg"
-  location = "eastus"
+  resource_groups = [
+    {
+      name     = "demo-uat-rg"
+      location = "eastus"
+    }
+  ]
 }

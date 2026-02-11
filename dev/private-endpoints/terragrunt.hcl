@@ -18,18 +18,18 @@ inputs = {
   private_endpoints = [
     {
       name                           = "pe-sa1-blob"
-      storage_account_key            = "demodevsa${get_env("USER", "demo")}"
+      storage_account_key            = "a-workload-01r01d"
       subnet_id                      = "/subscriptions/<subscription-id>/resourceGroups/<rg>/providers/Microsoft.Network/virtualNetworks/<vnet>/subnets/<subnet>"
       subresource_names              = ["blob"]
     },
     {
-      name                           = "pe-sa2-blob-file"
-      storage_account_key            = "demodevsa2${get_env("USER", "demo")}"
+      name                           = "pe-sa1-file"
+      storage_account_key            = "a-workload-01r01d"
       subnet_id                      = "/subscriptions/<subscription-id>/resourceGroups/<rg>/providers/Microsoft.Network/virtualNetworks/<vnet>/subnets/<subnet>"
-      subresource_names              = ["blob", "file"]
+      subresource_names              = ["file"]
     }
   ]
   storage_accounts    = dependency.storage.outputs.storage_accounts
-  resource_group_name = dependency.rg.outputs.name
-  location            = dependency.rg.outputs.location
+  resource_group_name = dependency.rg.outputs.resource_groups["demo-dev-rg"].name
+  location            = dependency.rg.outputs.resource_groups["demo-dev-rg"].location
 }

@@ -13,15 +13,18 @@ dependency "rg" {
 inputs = {
   storage_accounts = [
     { 
-      name = "demodevsa${get_env("USER", "demo")}"
+      name           = "a-workload-01r01d"
+      access_tier    = "Hot"
+      is_hns_enabled = false
+      sftp_enabled   = false
     },
     { 
-      name           = "demodevsa2${get_env("USER", "demo")}"
+      name           = "a-workload-02r01d"
       is_hns_enabled = true
       sftp_enabled   = true
       access_tier    = "Cool"
     }
   ]
-  resource_group_name = dependency.rg.outputs.name
-  location            = dependency.rg.outputs.location
+  resource_group_name = dependency.rg.outputs.resource_groups["demo-dev-rg"].name
+  location            = dependency.rg.outputs.resource_groups["demo-dev-rg"].location
 }

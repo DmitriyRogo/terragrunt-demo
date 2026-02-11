@@ -30,6 +30,6 @@ inputs = {
     }
   ]
   storage_accounts    = dependency.storage.outputs.storage_accounts
-  resource_group_name = dependency.rg.outputs.name
-  location            = dependency.rg.outputs.location
+  resource_group_name = dependency.rg.outputs.resource_groups["demo-uat-rg"].name
+  location            = dependency.rg.outputs.resource_groups["demo-uat-rg"].location
 }

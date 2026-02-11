@@ -22,6 +22,6 @@ inputs = {
       access_tier    = "Cool"
     }
   ]
-  resource_group_name = dependency.rg.outputs.name
-  location            = dependency.rg.outputs.location
+  resource_group_name = dependency.rg.outputs.resource_groups["demo-sit-rg"].name
+  location            = dependency.rg.outputs.resource_groups["demo-sit-rg"].location
 }
